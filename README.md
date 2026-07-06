@@ -2,6 +2,31 @@
 
 A personal sandbox for building with [Claude Code](https://claude.ai/code).
 
+## Install as a plugin
+
+```
+/plugin marketplace add pithy-name/claude-playground
+/plugin install claude-playground@claude-playground
+```
+
+> **Caveat:** the GitHub-path install above is **documented but untested** until this repo (currently on branch `feat/plugin-manifest`) is pushed. It's been QA'd end-to-end via the local-path install below, which resolves through the identical marketplace-root code path per the plugin docs — but the GitHub path itself hasn't been separately exercised yet.
+
+For local testing before push (or if you've cloned the repo), add the marketplace by path instead:
+
+```
+/plugin marketplace add /path/to/claude-playground
+/plugin install claude-playground@claude-playground
+```
+
+### What installing this does
+
+Installing this plugin registers all 7 skills below **and** activates two sets of hooks **globally** — not scoped to one project, but firing in every project you open in Claude Code afterward:
+
+- **A `SessionStart` hook** that creates (and, on resume, reuses) a Session Log file under `~/.claude/session-logs/<repo-slug>/` for **every repo you work in**, writing to disk automatically at the start of each session.
+- **`PreToolUse` hooks** that fire on **every** `Write`/`Edit` tool call (injecting the current timestamp into context) and on **every** `AskUserQuestion` call (checking the call against the `breakdown-to-decide` decision contract).
+
+None of this sends data anywhere — it's local file writes and in-context nudges — but it does mean installing the plugin changes Claude Code's behavior outside of any single project, for as long as it stays installed. Uninstall with `/plugin uninstall claude-playground@claude-playground` to remove the hooks.
+
 ## Skills
 
 **Ready to use:**

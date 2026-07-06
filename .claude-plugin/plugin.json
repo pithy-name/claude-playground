@@ -3,7 +3,7 @@
   "name": "claude-playground",
   "displayName": "Claude Playground Skills",
   "version": "0.1.0",
-  "description": "A sandbox collection of Claude Code skills: session logging, decision breakdowns, MeetGeek transcript conversion, gitignore hygiene, and session usage reporting.",
+  "description": "A sandbox collection of 7 Claude Code skills: session-log (auto-creates + maintains a per-session Session Log), breakdown-to-decide (walks decisions one at a time via AskUserQuestion), meetgeek-to-md (MeetGeek DOCX transcript to markdown), gitignore-init (creates a missing .gitignore), gitignore-checker (appends .DS_Store/.env to an existing .gitignore), session-report (project-scoped output-dir override for the session-report plugin), and session-journal (superseded per-session journal, kept for the record). Installing this plugin adds GLOBAL hooks for every project you open: a SessionStart hook that creates and writes session-log files under ~/.claude/session-logs/<repo-slug>/, and PreToolUse hooks that fire on every Write/Edit (timestamp injection) and every AskUserQuestion (decision-contract check).",
   "author": {
     "name": "pithy-name"
   },
@@ -16,6 +16,7 @@
     "meetgeek",
     "gitignore",
     "session-report",
+    "journal",
     "productivity"
   ]
 }

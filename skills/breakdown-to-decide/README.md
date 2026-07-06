@@ -105,16 +105,7 @@ Designed spec-first, then built and measured with the `skill-creator` eval harne
 
 ### Shipping it as a plugin
 
-A bare `.skill` package can't carry the hook (registration doesn't travel), so to make the skill **and** hook install + activate as one unit — and to publish for others — package it as a **Claude Code plugin**:
-
-```
-breakdown-to-decide-plugin/
-├── .claude-plugin/plugin.json     # name, description, version
-├── skills/breakdown-to-decide/    # this skill
-└── hooks/hooks.json               # the PreToolUse hook, command via ${CLAUDE_PLUGIN_ROOT}
-```
-
-Installing the plugin registers the skill and activates the hook automatically. Distribute via a git-based marketplace (`.claude-plugin/marketplace.json` → the plugin repo); users `/plugin install`. Don't commit built `.skill`/`.zip` artifacts — the git source is the distribution.
+Done, pending push: a bare `.skill` package can't carry the hook (registration doesn't travel), so the repo now ships as a **Claude Code plugin** (`.claude-plugin/plugin.json` + `.claude-plugin/marketplace.json` + `hooks/hooks.json`, on branch `feat/plugin-manifest`) bundling this skill alongside the repo's other six, with the `PreToolUse` hook wired via `${CLAUDE_PLUGIN_ROOT}`. Installing the plugin registers the skill and activates the hook automatically — see the root [`README.md`](../../README.md#install-as-a-plugin) for the install command and the **"What installing this does"** disclosure: once installed, this hook fires on **every** `AskUserQuestion` call, in every project, not just this one. Install-path QA (throwaway `$HOME`, `claude plugin validate . --strict`) has been run against the local path; the GitHub install path is documented but untested until the branch is pushed.
 
 ### Revisit once live
 
