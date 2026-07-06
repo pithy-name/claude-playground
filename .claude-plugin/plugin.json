@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "claude-playground",
+  "displayName": "Claude Playground Skills",
+  "version": "0.1.0",
+  "description": "A sandbox collection of Claude Code skills: session logging, decision breakdowns, MeetGeek transcript conversion, gitignore hygiene, and session usage reporting.",
+  "author": {
+    "name": "pithy-name"
+  },
+  "homepage": "https://github.com/pithy-name/claude-playground",
+  "repository": "https://github.com/pithy-name/claude-playground",
+  "license": "MPL-2.0",
+  "keywords": [
+    "session-log",
+    "decisions",
+    "meetgeek",
+    "gitignore",
+    "session-report",
+    "productivity"
+  ]
+}

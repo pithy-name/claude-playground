@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-marketplace.json",
+  "name": "claude-playground",
+  "owner": {
+    "name": "pithy-name"
+  },
+  "description": "Marketplace for the claude-playground sandbox: session logging, decision breakdowns, MeetGeek transcript conversion, gitignore hygiene, and session usage reporting skills.",
+  "plugins": [
+    {
+      "name": "claude-playground",
+      "source": ".",
+      "description": "A sandbox collection of Claude Code skills: session logging, decision breakdowns, MeetGeek transcript conversion, gitignore hygiene, and session usage reporting."
+    }
+  ]
+}
