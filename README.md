@@ -27,6 +27,8 @@ Installing this plugin registers all 7 skills below **and** activates two sets o
 
 None of this sends data anywhere — it's local file writes and in-context nudges — but it does mean installing the plugin changes Claude Code's behavior outside of any single project, for as long as it stays installed. Uninstall with `/plugin uninstall claude-playground@claude-playground` to remove the hooks.
 
+> `.claude-plugin/plugin.json` doesn't list skills or hooks explicitly — Claude Code wires them up via directory-convention auto-discovery (`skills/` + `hooks/hooks.json`), deliberately, so adding a new skill or hook doesn't require touching the manifest. See `hooks/README.md` for hook details.
+
 ## Skills
 
 **Ready to use:**
