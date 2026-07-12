@@ -13,14 +13,20 @@
 # A numeric suffix guards the rare same-minute case. SessionStart stdout is injected into context.
 set -euo pipefail
 
-# session_id from the SessionStart stdin JSON (no jq; tolerant of empty stdin).
-session_id="$(python3 -c "
+# session_id from the SessionStart stdin JSON (no jq; tolerant of empty stdin
+# AND tolerant of a missing python3 — a SessionStart hook must never fail the
+# session, so a stranger's machine without python3 falls back to "unknown"
+# instead of tripping `set -e`).
+session_id=""
+if command -v python3 >/dev/null 2>&1; then
+  session_id="$(python3 -c "
 import sys, json
 try:
     print(json.load(sys.stdin).get('session_id', ''))
 except Exception:
     print('')
 " 2>/dev/null || true)"
+fi
 [ -z "${session_id}" ] && session_id="unknown"
 
 proj="${CLAUDE_PROJECT_DIR:-$(pwd)}"

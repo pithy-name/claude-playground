@@ -17,9 +17,10 @@ the PARSER is separate from the DECISION LAYER, which is selected by a MODE.
 Set the mode via env var BTD_HOOK_MODE (default "soft").
 Python 3.9-safe (no PEP 604 unions) so it runs under system python.
 
-Registration (NOT done by this file — wire via the update-config skill):
+Registration: installed as the claude-playground plugin, via hooks/hooks.json:
   PreToolUse matcher "AskUserQuestion" ->
-    command: "$CLAUDE_PROJECT_DIR/.claude/skills/breakdown-to-decide/hook/contract_hook.py"
+    command: "${CLAUDE_PLUGIN_ROOT}/skills/breakdown-to-decide/hook/contract_hook.py"
+  Manual project-level registration via $CLAUDE_PROJECT_DIR also supported.
 """
 import json
 import os
@@ -131,8 +132,23 @@ def decide_strict(gaps, data):
     try:
         with open(cpath, "w") as f:
             f.write(str(n + 1))
-    except OSError:
-        pass
+    except OSError as e:
+        # The loop-breaker depends on persisting the retry count. If we can't
+        # write it (e.g. an unwritable TMPDIR on a stranger's machine), every
+        # future call would ALSO fail to persist -> the counter would never
+        # reach MAX_DENIALS -> an infinite deny loop. Fail OPEN instead: treat
+        # this call as if MAX_DENIALS were already reached.
+        print(
+            "breakdown-to-decide contract_hook: retry-counter persist failed "
+            "({}); failing open (allow) to avoid an infinite deny loop.".format(e),
+            file=sys.stderr,
+        )
+        _allow_context(
+            "Contract still unmet, but the hook's retry counter could not be "
+            "persisted (tmp unwritable); allowing to avoid an infinite deny "
+            "loop. " + _reminder(gaps)
+        )
+        return
     _emit({"hookSpecificOutput": {
         "hookEventName": "PreToolUse",
         "permissionDecision": "deny",
